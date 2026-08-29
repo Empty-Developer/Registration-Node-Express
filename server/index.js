@@ -1,11 +1,20 @@
 const express = require("express");
 const session = require("express-session");
+const cors = require("cors");
 
 const db = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 
 const app = express();
+
+// cors middleware
+app.use(
+    cors({
+        origin: "http://localhost:63342",
+        credentials: true
+    })
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
