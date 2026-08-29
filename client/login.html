@@ -8,7 +8,7 @@
 </head>
 <body>
 <div>
-    <form action="" class="login-form">
+    <form action="" class="login-form" id="login-form">
         <h2 class="form-title">Sign in</h2>
 
         <label for="username-email">Username or Email</label>
@@ -19,8 +19,17 @@
 
         <button type="submit">Sign in</button>
 
+        <label for="captcha">Captcha</label>
+        <p class="captcha-question" id="captcha-question">Loading...</p>
+
+        <input type="number" id="captcha" name="captcha" placeholder="Answer...">
+
+        <p class="success-message" id="success-message"></p>
+        <p class="error-message" id="error-message"></p>
+
         <p>Don’t have an account? <a href="register.html">Sign Up.</a></p>
     </form>
 </div>
+<script src="js/login.js"></script>
 </body>
 </html>

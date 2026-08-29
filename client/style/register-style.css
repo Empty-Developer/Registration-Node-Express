@@ -53,6 +53,19 @@ div {
     border-color: #333;
 }
 
+.captcha-question {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.error-message {
+    color: #ff4d4d;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 12px;
+}
+
 .login-form button {
     width: 100%;
     padding: 12px;

@@ -2,9 +2,33 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Profile</title>
+    <link rel="stylesheet" href="style/profile-style.css">
 </head>
 <body>
+<div class="profile">
+    <h2 class="form-title" id="welcome-message">Loading...</h2>
 
+    <div class="profile-info">
+        <p>
+            <span>Email</span>
+            <span id="email">Loading...</span>
+        </p>
+
+        <p>
+            <span>Registration date</span>
+            <span id="created-at">Loading...</span>
+        </p>
+
+        <p>
+            <span>Role</span>
+            <span id="role">Loading...</span>
+        </p>
+    </div>
+
+    <button id="logout-button">Log out</button>
+</div>
+
+<script src="js/profile.js"></script>
 </body>
 </html>
