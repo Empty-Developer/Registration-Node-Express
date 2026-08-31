@@ -22,7 +22,7 @@ const registration = async (req, res) => {
             captchaAnswer === ""
         ) {
             return res.status(400).json({
-                error: "All fields are required"
+                error: "all fields required"
             });
         }
 
@@ -43,14 +43,14 @@ const registration = async (req, res) => {
         // check password
         if (!/^(?=.*[A-Za-z])(?=.*\d).{6,}$/.test(password)) {
             return res.status(400).json({
-                error: "Password must be at least 6 characters long and contain letters and numbers"
+                error: "password must be at least 6 characters long and contain letters and numbers"
             });
         }
 
         // check if passwords match
         if (password !== confirmPassword) {
             return res.status(400).json({
-                error: "Пароли не совпадают"
+                error: "passwords dont match"
             });
         }
 
@@ -61,7 +61,7 @@ const registration = async (req, res) => {
             setCaptcha(req);
 
             return res.status(400).json({
-                error: "Неверный ответ капчи"
+                error: "Error captcha"
             });
         }
 
@@ -74,7 +74,7 @@ const registration = async (req, res) => {
             setCaptcha(req);
 
             return res.status(400).json({
-                error: "Пользователь с таким именем уже существует"
+                error: "user with this name already exists"
             });
         }
 
@@ -87,7 +87,7 @@ const registration = async (req, res) => {
             setCaptcha(req);
 
             return res.status(400).json({
-                error: "Пользователь с таким email уже зарегистрирован"
+                error: "user with this email is already registered"
             });
         }
 
@@ -110,7 +110,7 @@ const registration = async (req, res) => {
 
         res.status(201).json({
             status: "success",
-            message: "Регистрация успешна! Войдите в систему.",
+            message: "registration successful! Sign in",
             data: {
                 user: {
                     id: user.lastInsertRowid,
@@ -121,7 +121,7 @@ const registration = async (req, res) => {
         });
     } catch (error) {
         return res.status(500).json({
-            error: "Internal server error"
+            error: "internal server error"
         });
     }
 };
@@ -142,7 +142,7 @@ const login = async (req, res) => {
             captchaAnswer === ""
         ) {
             return res.status(400).json({
-                error: "All fields are required"
+                error: "all fields are required"
             });
         }
 
@@ -153,7 +153,7 @@ const login = async (req, res) => {
             setCaptcha(req);
 
             return res.status(400).json({
-                error: "Неверный ответ капчи"
+                error: "incorrect captcha"
             });
         }
 
@@ -170,7 +170,7 @@ const login = async (req, res) => {
             setCaptcha(req);
 
             return res.status(400).json({
-                error: "Неверный логин или пароль"
+                error: "incorrect login or password"
             });
         }
 
@@ -184,7 +184,7 @@ const login = async (req, res) => {
             setCaptcha(req);
 
             return res.status(400).json({
-                error: "Неверный логин или пароль"
+                error: "incorrect login or password"
             });
         }
 
@@ -206,7 +206,7 @@ const login = async (req, res) => {
         });
     } catch (error) {
         return res.status(500).json({
-            error: "Internal server error"
+            error: "internal server error"
         });
     }
 };
@@ -215,7 +215,7 @@ const logout = (req, res) => {
     req.session.destroy((error) => {
         if (error) {
             return res.status(500).json({
-                error: "Internal server error"
+                error: "internal server error"
             });
         }
 
@@ -239,7 +239,7 @@ const profile = (req, res) => {
 
         if (!user) {
             return res.status(401).json({
-                error: "User no longer exists"
+                error: "user no longer exists"
             });
         }
 
@@ -251,13 +251,13 @@ const profile = (req, res) => {
                     username: user.username,
                     email: user.email,
                     created_at: user.created_at,
-                    role: "Пользователь"
+                    role: "User"
                 }
             }
         });
     } catch (error) {
         return res.status(500).json({
-            error: "Internal server error"
+            error: "internal server error"
         });
     }
 };
